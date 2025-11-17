@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="fontawesome/css/all.min.css">
+    <title>Dashboard</title>
+</head>
+<body>
+    <div class="container-dashboard">
+        <aside class="sidebar">
+            <nav>
+                <a href="#"><i class="fa-solid fa-house"></i></a>
+                <a href="products.html"><i class="fa-solid fa-border-all"></i></a>
+                <a href="#"><i class="fa-solid fa-file-invoice-dollar"></i></a>
+                <a href="#"><i class="fa-solid fa-square-poll-vertical"></i></a>
+                <a href="#"><i class="fa-solid fa-gear"></i></a>
+            </nav>
+        </aside>
+
+        <main>
+            <h1>Dashboard</h1>
+            <section class="cards">
+                <div class="card-details">
+                    <div class="stat-card">
+                        <i class="fa-solid fa-box"></i>
+                        <h3>Total Products</h3>
+                        <p id="dataProduct"></p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <h3>Total Sales</h3>
+                        <p id="dataSales"></p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fa-solid fa-sack-dollar"></i>
+                        <h3>Total Revenue</h3>
+                        <p id="dataRevenue"></p>
+                    </div>
+                </div>
+                <a href="products.html"><button>Lihat data produk</button></a>
+            </section>
+        </main>
+        <!-- <footer></footer> -->
+    </div>
+
+    <script>
+        const summary = {
+            totalProducts: 120,
+            totalSales: 85,
+            totalRevenue: 12500000
+        };
+
+        const dataProduct = document.getElementById('dataProduct');
+        const dataSales = document.getElementById('dataSales');
+        const dataRevenue = document.getElementById('dataRevenue');
+
+        dataProduct.textContent = summary.totalProducts;
+        dataSales.textContent = summary.totalSales;
+        dataRevenue.textContent = "Rp " + summary.totalRevenue;
+    </script>
+</body>
+</html>

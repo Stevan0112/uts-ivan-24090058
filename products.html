@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="fontawesome/css/all.min.css">
+    <title>Products</title>
+</head>
+<body>
+    <div class="container-products">
+        <aside class="sidebar">
+            <nav>
+                <a href="dashboard.html"><i class="fa-solid fa-house"></i></a>
+                <a href="#"><i class="fa-solid fa-border-all"></i></a>
+                <a href="#"><i class="fa-solid fa-file-invoice-dollar"></i></a>
+                <a href="#"><i class="fa-solid fa-square-poll-vertical"></i></a>
+                <a href="#"><i class="fa-solid fa-gear"></i></a>
+            </nav>
+        </aside>
+
+        <main>
+            <h1>List Data Product</h1>
+            <section class="products">
+                <table>
+                    <thead>
+                        <tr>
+                            <td>No</td>
+                            <td>Product Name</td>
+                            <td>Price</td>
+                            <td>Stock</td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </thead>
+                    <tbody id="productList">
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const products = [
+            { id: 1, name: "Kopi Gayo", price: 25000, stock: 50 },
+            { id: 2, name: "Teh Hitam", price: 18000, stock: 30 },
+            { id: 3, name: "Coklat Aceh", price: 30000, stock: 20 }
+        ];
+
+        function showData() {
+            const productList = document.getElementById('productList');
+            productList.innerHTML = '';
+
+            products.forEach((item, index) => {
+                const row = productList.insertRow();
+
+                const kolomNomor = row.insertCell(0);
+                const kolomNama = row.insertCell(1);
+                const kolomHarga = row.insertCell(2);
+                const kolomStok = row.insertCell(3);
+                const kolomHapus = row.insertCell(4);
+                const kolomEdit = row.insertCell(5);
+
+                kolomNomor.textContent = item.id;
+                kolomNama.textContent = item.name;
+                kolomHarga.textContent = item.price;
+                kolomStok.textContent = item.stock;
+                kolomHapus.innerHTML = `<button onclick="hapusData(${index})"><i class="fa-solid fa-trash"></i></button>`;
+                kolomEdit.innerHTML = `<button onclick="editData(${index})"><i class="fa-solid fa-pen"></i></button>`;
+            });
+        }
+        showData();
+
+        function hapusData(index) {
+            const konfirmasi = confirm("Apakah Anda yakin ingin menghapus data ini?");
+            if (konfirmasi) {
+                products.splice(index, 1);
+                showData();
+            }
+        }
+
+        function editData(index) {
+            const newName = prompt("Masukkan nama baru:", products[index].name);
+            const newPrice = prompt("Masukkan harga baru:", products[index].price);
+            const newStock = prompt("Ubah stok produk:", products[index].stock);
+
+            if (newName !== null) products[index].name = newName;
+            if (newPrice !== null) products[index].price = parseInt(newPrice);
+            if (newStock !== null) products[index].stock = parseInt(newStock);
+
+            showData();
+        }
+    </script>
+</body>
+</html>
